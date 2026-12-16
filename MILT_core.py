@@ -357,6 +357,10 @@ def apply_measure(psi_list, measurements, pM, gradient_technique, post_selected=
         for i in range(len(psi_list)):
             p0 = np.abs(Inner(ApplyGate(measure(0), q, psi_list[i]), psi_list[i]))
 
+            # unaware/mixed: use probability 1/2, 1/2 
+            # for the aware, keep it with p0 (how it is right now) 
+            # run 6, 8 (fast) 
+            # pick a few system sizes, p= 0,0.5,0.6
             p0, p1 = prob_rounder(p0, i)
 
             # if not post-selected, make the outcome from the first (normal) circuit
